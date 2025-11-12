@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8" />
+    <title>Cesium 实验六：Entity 封装演示</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="https://cesium.com/downloads/cesiumjs/releases/1.113/Build/Cesium/Widgets/widgets.css" rel="stylesheet">
+    <style>
+        html, body, #cesiumContainer {
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        #toolbar {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 15px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+            z-index: 10;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            max-width: 85%;
+        }
+
+        .toolbar-header {
+            margin-bottom: 12px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .toolbar-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #2c3e50;
+            margin: 0;
+        }
+
+        .toolbar-subtitle {
+            font-size: 13px;
+            color: #7f8c8d;
+            margin-top: 4px;
+        }
+
+        .button-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .btn {
+            padding: 8px 12px;
+            border: none;
+            border-radius: 6px;
+            background: linear-gradient(135deg, #6a89cc, #4a69bd);
+            color: white;
+            cursor: pointer;
+            font-size: 13px;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+            background: linear-gradient(135deg, #4a69bd, #1e3799);
+        }
+
+        .btn-clear {
+            background: linear-gradient(135deg, #e55039, #eb2f06);
+            grid-column: span 2;
+        }
+
+        .btn-clear:hover {
+            background: linear-gradient(135deg, #eb2f06, #b71540);
+        }
+
+        .status-bar {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 8px 15px;
+            font-size: 13px;
+            z-index: 5;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .entity-info {
+            position: absolute;
+            bottom: 40px;
+            left: 20px;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 10px 15px;
+            border-radius: 8px;
+            font-size: 14px;
+            max-width: 300px;
+            z-index: 5;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+<div id="toolbar">
+    <div class="toolbar-header">
+        <div class="toolbar-title">Cesium 实验六：Entity 封装演示</div>
+        <div class="toolbar-subtitle">点击按钮添加不同类型的实体到场景中</div>
+    </div>
+    <div class="button-grid">
+        <button class="btn" id="btn1">点实体</button>
+        <button class="btn" id="btn2">线实体</button>
+        <button class="btn" id="btn3">面实体</button>
+        <button class="btn" id="btn4">圆柱体</button>
+        <button class="btn" id="btn5">椭圆实体</button>
+        <button class="btn" id="btn6">椭球实体</button>
+        <button class="btn" id="btn7">长方体</button>
+        <button class="btn" id="btn8">墙实体</button>
+        <button class="btn" id="btn9">矩形实体</button>
+        <button class="btn" id="btn10">线体实体</button>
+        <button class="btn" id="btn11">三维模型</button>
+        <button class="btn btn-clear" id="clearBtn">清除所有实体</button>
+    </div>
+</div>
+
+<div id="cesiumContainer"></div>
+
+<div class="entity-info" id="entityInfo">
+    实体信息将在这里显示
+</div>
+
+<div class="status-bar">
+    <span>实体数量: <span id="entityCount">0</span></span>
+    <span>当前视图: <span id="viewInfo">全球视图</span></span>
+</div>
+
+<script src="https://cesium.com/downloads/cesiumjs/releases/1.113/Build/Cesium/Cesium.js"></script>
+<script type="module" src="./main.js"></script>
+</body>
+</html>
